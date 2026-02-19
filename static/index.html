@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CogniCast</title>
+</head>
+<body>
+    <h1>CogniCast Video Generator</h1>
+    <input type="text" id="topic" placeholder="Topic">
+    <select id="complexity">
+        <option value="Beginner">Beginner</option>
+        <option value="Advanced">Advanced</option>
+    </select>
+    <button onclick="generate()">Generate</button>
+    <div id="status"></div>
+    <script>
+        async function generate() {
+            const topic = document.getElementById('topic').value;
+            const complexity = document.getElementById('complexity').value;
+            const response = await fetch(`/generate?topic=${encodeURIComponent(topic)}&complexity=${complexity}`, { method: 'POST' });
+            const data = await response.json();
+            document.getElementById('status').innerText = JSON.stringify(data);
+        }
+    </script>
+</body>
+</html>

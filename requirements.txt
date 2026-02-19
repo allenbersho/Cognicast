@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+langchain
+langchain-community
+ollama
+moviepy
+gTTS
+pydantic
+wikipedia
+arxiv
+duckduckgo-search
+python-dotenv
+requests
+pytest
